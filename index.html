@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinflows Capital — systematic trading</title>
+<meta name="description" content="Twinflows Capital is a systematic trading desk running liquidity provision, carry and hedged strategies across centralised exchanges, perpetual DEXs and on-chain venues — on execution, market-data and risk infrastructure built in-house.">
+<link rel="canonical" href="https://twinflows.capital/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://twinflows.capital/">
+<meta property="og:title" content="Twinflows Capital">
+<meta property="og:description" content="A systematic trading desk running liquidity provision, carry and hedged strategies — on execution, market-data and risk infrastructure built in-house.">
+<meta property="og:site_name" content="Twinflows Capital">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Twinflows Capital">
+<meta name="twitter:description" content="A systematic trading desk running liquidity provision, carry and hedged strategies — on execution, market-data and risk infrastructure built in-house.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d10'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' fill='%23e8e6e1' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root {
+    --bg:        #fbfaf8;
+    --bg-alt:    #f2f0eb;
+    --fg:        #16181c;
+    --fg-muted:  #5c6067;
+    --fg-faint:  #8b9098;
+    --rule:      #e0ddd6;
+    --accent:    #1c5f4a;
+    --accent-fg: #ffffff;
+    --focus:     #1c5f4a;
+    --maxw:      64rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:        #0b0d10;
+      --bg-alt:    #131619;
+      --fg:        #e8e6e1;
+      --fg-muted:  #a2a7ae;
+      --fg-faint:  #6d737b;
+      --rule:      #23272c;
+      --accent:    #4ea88a;
+      --accent-fg: #0b0d10;
+      --focus:     #4ea88a;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  header.masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 1.5rem 0;
+  }
+  .masthead .wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .wordmark {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .wordmark span { color: var(--fg-faint); font-weight: 400; }
+  .masthead nav {
+    display: flex;
+    gap: 1.6rem;
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+    flex-wrap: wrap;
+  }
+  .masthead nav a { text-decoration: none; }
+  .masthead nav a:hover { color: var(--fg); }
+
+  /* ---------- hero ---------- */
+
+  .hero { padding: 6rem 0 5rem; border-bottom: 1px solid var(--rule); }
+  .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    margin: 0 0 1.5rem;
+    max-width: 22ch;
+  }
+  .hero p {
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    color: var(--fg-muted);
+    max-width: 60ch;
+    margin: 0 0 2.25rem;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin: 0 0 1.5rem;
+    font-weight: 500;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-fg);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.7rem 1.4rem;
+    border-radius: 3px;
+    transition: opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.88; }
+
+  /* ---------- sections ---------- */
+
+  section { padding: 4.5rem 0; border-bottom: 1px solid var(--rule); }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0 0 2rem;
+    flex-wrap: wrap;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .section-num {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--fg-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.005em;
+  }
+  p { margin: 0 0 1.15rem; }
+  p:last-child { margin-bottom: 0; }
+  .lede { max-width: 64ch; color: var(--fg-muted); margin-bottom: 2.5rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 2.5rem 3rem;
+  }
+  .grid p { color: var(--fg-muted); font-size: 0.95rem; margin: 0; }
+
+  /* ---------- venue list ---------- */
+
+  .venues {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    margin: 0;
+  }
+  .venue {
+    border-bottom: 1px solid var(--rule);
+    padding: 1.25rem 2rem 1.25rem 0;
+  }
+  .venue dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 0.35rem;
+  }
+  .venue dd { margin: 0; font-size: 0.95rem; color: var(--fg); }
+
+  /* ---------- contact ---------- */
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+  @media (max-width: 46rem) {
+    .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .field { margin-bottom: 1.1rem; }
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--fg-muted);
+    margin-bottom: 0.4rem;
+  }
+  input, textarea, select {
+    width: 100%;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--fg);
+    background: var(--bg-alt);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 0.6rem 0.75rem;
+  }
+  textarea { resize: vertical; min-height: 7rem; }
+  button[type="submit"] {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--accent);
+    color: var(--accent-fg);
+    border: 0;
+    border-radius: 3px;
+    padding: 0.7rem 1.4rem;
+    transition: opacity 0.15s ease;
+  }
+  button[type="submit"]:hover { opacity: 0.88; }
+
+  .form-note {
+    font-size: 0.8rem;
+    color: var(--fg-faint);
+    margin: 0.9rem 0 0;
+  }
+  .direct { font-size: 0.95rem; color: var(--fg-muted); }
+  .direct a {
+    color: var(--fg);
+    text-decoration-color: var(--fg-faint);
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    padding: 2.5rem 0 3.5rem;
+    font-size: 0.8rem;
+    color: var(--fg-faint);
+  }
+  footer .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--fg-muted); }
+  .disclaimer { max-width: 58ch; margin: 0 0 1.75rem; line-height: 1.6; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Twinflows&nbsp;<span>Capital</span></a>
+    <nav>
+      <a href="#trading">Trading</a>
+      <a href="#execution">Execution</a>
+      <a href="#data">Market data</a>
+      <a href="#risk">Risk</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Systematic trading</p>
+      <h1>A trading desk that builds its own machinery.</h1>
+      <p>
+        Twinflows Capital runs systematic strategies across centralised exchanges, perpetual DEXs
+        and on-chain venues — liquidity provision, carry and basis, and hedged programme
+        capture. The execution stack, the market-data pipeline and the risk system
+        underneath are all ours.
+      </p>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <section id="trading">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>Trading</h2>
+      </div>
+      <p class="lede">
+        One cross-margined book, quoting wherever liquidity is paid for. Positions are
+        hedged rather than directional — return comes from spread, carry and provision, not
+        from a view on price.
+      </p>
+      <div class="grid">
+        <div>
+          <h3>Liquidity provision</h3>
+          <p>
+            Two-sided quoting on exchange and on-chain order books. The deliverable is
+            uptime, depth and spread held to a specification — a live-but-imperfect book
+            earns; a book that is down earns nothing.
+          </p>
+        </div>
+        <div>
+          <h3>Carry and basis</h3>
+          <p>
+            Funding and basis differentials captured across venues and instruments, with
+            the offsetting leg on a second venue. Majors first, where the depth is.
+          </p>
+        </div>
+        <div>
+          <h3>Programme capture, hedged</h3>
+          <p>
+            Venue and protocol liquidity programmes collected on a hedged book. We never
+            hold a position for the incentive alone, and we budget these lines at a
+            discount because they decay.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="execution">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Execution</h2>
+      </div>
+      <p class="lede">
+        Orders are managed by an explicit state machine rather than by convention. The
+        design rule throughout is that refusal beats guessing: when a venue has not told us
+        something, we stop rather than substitute a default.
+      </p>
+      <div class="grid">
+        <div>
+          <h3>Order lifecycle as a state machine</h3>
+          <p>
+            Every transition an order can make is enumerated in the type system, so illegal
+            ones do not compile. An unknown venue status is a non-terminal state — never
+            assumed filled, never assumed gone.
+          </p>
+        </div>
+        <div>
+          <h3>Venue-native conformance</h3>
+          <p>
+            Tick, lot and minimum-notional rules are held per venue, each value tagged with
+            the venue field it came from. Buy limits round down, sell limits round up, and a
+            size that rounds to zero is refused rather than nudged.
+          </p>
+        </div>
+        <div>
+          <h3>Dynamic hedging</h3>
+          <p>
+            Hedge models sit on the fill stream: each execution is an event that can emit
+            its own offsetting order. Exposure is corrected as it appears, not swept up at
+            the end of the day.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>Market data and microstructure</h2>
+      </div>
+      <p class="lede">
+        We decode venue feeds ourselves and keep the tape. Strategy research and live
+        quoting read the same book construction, so what was backtested is what runs.
+      </p>
+      <div class="grid">
+        <div>
+          <h3>Book construction</h3>
+          <p>
+            Order books built from native venue feeds, per venue, with sequence-gap
+            detection and resynchronisation. A book that has silently diverged is worse
+            than no book, so gaps are surfaced rather than smoothed.
+          </p>
+        </div>
+        <div>
+          <h3>Full-tape capture</h3>
+          <p>
+            An independent capture path subscribes separately from the trading path and
+            records the full tape. Retention is complete rather than sampled — the research
+            question you have not asked yet needs the data you did not filter.
+          </p>
+        </div>
+        <div>
+          <h3>Fair value</h3>
+          <p>
+            Continuously published fair value with explicit provenance for every input,
+            including the harder cases — thin books, and markets that are closed or have
+            stopped trading entirely.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="risk">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>Risk and control</h2>
+      </div>
+      <p class="lede">
+        A hedged book is flat overall but never flat on a single venue. The losing leg can
+        be called before the collateral behind it finishes moving, which makes venue count
+        and margin headroom survivability parameters rather than optimisations.
+      </p>
+      <div class="grid">
+        <div>
+          <h3>Pre-trade gate</h3>
+          <p>
+            Every order passes limits and per-venue, per-account caps before it reaches a
+            venue. The gate is in the path, not a report written afterwards.
+          </p>
+        </div>
+        <div>
+          <h3>Limits and kill latch</h3>
+          <p>
+            Written exposure caps, drawdown stops and an automated latch that halts trading
+            without waiting for someone to be awake. There is no manual trading to
+            override it.
+          </p>
+        </div>
+        <div>
+          <h3>Reconciled to venue truth</h3>
+          <p>
+            A double-entry journal, a reconciler that checks our position against the
+            venue's, maintenance-margin headroom modelled per venue, and an append-only,
+            hash-chained write-ahead log behind all of it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="venues">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2>Venue access</h2>
+      </div>
+      <p class="lede">
+        Venue integrations are written against one internal contract, so adding a venue is
+        an adapter rather than a rewrite. We list what is wired, not what is planned.
+      </p>
+      <dl class="venues">
+        <div class="venue">
+          <dt>Order books</dt>
+          <dd>Spot, margin and linear futures</dd>
+        </div>
+        <div class="venue">
+          <dt>On-chain</dt>
+          <dd>Perpetual DEXs and on-chain venues</dd>
+        </div>
+        <div class="venue">
+          <dt>Market data</dt>
+          <dd>Coverage beyond the venues we execute on</dd>
+        </div>
+        <div class="venue">
+          <dt>Accounts</dt>
+          <dd>Master and sub-account trees, per venue</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <h2>Contact</h2>
+      </div>
+      <div class="contact-layout">
+        <div>
+          <p class="lede" style="margin-bottom:1.5rem;">
+            For venue and exchange programmes, protocol liquidity, partnerships or general
+            enquiries, send us a note. We read everything and reply to what we can act on.
+          </p>
+          <p class="direct">
+            Direct:<br>
+            <a href="mailto:contact@twinflows.capital">contact@twinflows.capital</a>
+          </p>
+        </div>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-org">Organisation</label>
+            <input id="cf-org" name="org" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cf-subject">Regarding</label>
+            <select id="cf-subject" name="subject">
+              <option>Venue or exchange programme</option>
+              <option>Protocol or on-chain liquidity</option>
+              <option>Partnership</option>
+              <option>General enquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" required></textarea>
+          </div>
+          <button type="submit">Send message</button>
+          <p class="form-note" id="cf-note">
+            Opens in your email client so you keep a copy of what you sent.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disclaimer">
+      This website is for general information only. Nothing on it is an offer to sell or a
+      solicitation of an offer to buy any security or investment product, an invitation to
+      engage in investment activity, or investment, legal or tax advice. No performance
+      figures are presented, and past performance would not indicate future results.
+    </p>
+    <div class="meta">
+      <span>&copy; <span id="year">2026</span> Twinflows Capital</span>
+      <span><a href="mailto:contact@twinflows.capital">contact@twinflows.capital</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var form = document.getElementById('contact-form');
+  var note = document.getElementById('cf-note');
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    var value = function (id) { return document.getElementById(id).value.trim(); };
+
+    var name    = value('cf-name');
+    var org     = value('cf-org');
+    var email   = value('cf-email');
+    var subject = value('cf-subject');
+    var message = value('cf-message');
+
+    var body = [
+      'Name: '         + name,
+      'Organisation: ' + (org || '—'),
+      'Email: '        + email,
+      '',
+      message
+    ].join('\n');
+
+    var href = 'mailto:contact@twinflows.capital'
+      + '?subject=' + encodeURIComponent('[' + subject + '] ' + name)
+      + '&body='    + encodeURIComponent(body);
+
+    window.location.href = href;
+
+    note.textContent = 'Opening your email client. If nothing happens, write to contact@twinflows.capital directly.';
+  });
+</script>
+
+</body>
+</html>
