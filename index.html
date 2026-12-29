@@ -205,7 +205,8 @@
         <span class="tab-pill" aria-hidden="true"></span>
         <button role="tab" type="button" data-tab="overview" aria-selected="true">Overview</button>
         <button role="tab" type="button" data-tab="who" aria-selected="false">Who we are</button>
-        <button role="tab" type="button" data-tab="what" aria-selected="false">What we do</button>
+        <button role="tab" type="button" data-tab="what" aria-selected="false">Work with us</button>
+        <button role="tab" type="button" data-tab="hood" aria-selected="false">Under the hood</button>
         <button role="tab" type="button" data-tab="how" aria-selected="false">How we work</button>
         <button role="tab" type="button" data-tab="research" aria-selected="false">Research</button>
         <button role="tab" type="button" data-tab="contact" aria-selected="false">Contact</button>
@@ -282,7 +283,7 @@
         </section>
 
         <section class="panel" data-panel="what" role="tabpanel" aria-label="What we do">
-          <h2>Three ways people <em>work with us.</em></h2>
+          <h2>Work <em>with us.</em></h2>
           <p class="intro">These are starting points. Other mandates are considered on their merits.</p>
           <div class="cards stagger">
             <article class="card">
@@ -301,7 +302,12 @@
               <p>A <strong>counterparty price feed</strong> and smart routing across venues; non-custodial on-chain execution in development.</p>
             </article>
           </div>
-          <p class="intro" style="margin-top:1.4rem"><strong>Under the hood</strong> — the engineering behind the desk.</p>
+          <div class="note-band">Mandates outside these areas are considered individually. <button type="button" data-tab-target="contact">Contact →</button></div>
+        </section>
+
+        <section class="panel" data-panel="hood" role="tabpanel" aria-label="Under the hood">
+          <h2>Under <em>the hood.</em></h2>
+          <p class="intro">The engineering behind the desk — contracts, atomic execution, structured payoffs.</p>
           <div class="cards stagger">
             <article class="card">
               <p class="who">Smart contracts</p><h3>Contract engineering, audit-first</h3>
@@ -337,8 +343,7 @@
 }</pre></div>
           </div>
           <p class="intro" style="font-size:.8rem;margin-top:.6rem">Illustrative snippets — not production code.</p>
-          <div class="note-band">Mandates outside these areas are considered individually. <button type="button" data-tab-target="contact">Contact →</button></div>
-        </section>
+
 
         <section class="panel" data-panel="how" role="tabpanel" aria-label="How we work">
           <h2>Systems, pricing <em>and risk.</em></h2>
