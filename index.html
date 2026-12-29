@@ -449,7 +449,7 @@
           err.classList.remove("show");
           var intent=form.querySelector('input[name="intent"]:checked').value;
           var btn=form.querySelector('button[type="submit"]'); btn.disabled=true; btn.textContent="Sending…";
-          var ctl=new AbortController();setTimeout(function(){ctl.abort();},10000);fetch("https://formsubmit.co/ajax/bre@twinflows.capital",{signal:ctl.signal,method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({intent:intent,email:email,message:(msgEl.value.trim()||"—"),_subject:"Twinflows — "+intent,_template:"table",_captcha:"false"})})
+          var ctl=new AbortController();setTimeout(function(){ctl.abort();},10000);fetch("https://api.web3forms.com/submit",{signal:ctl.signal,method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:"080d7347-16b1-451a-9838-e547cd17721e",intent:intent,email:email,message:(msgEl.value.trim()||"—"),subject:"Twinflows — "+intent,from_name:"twinflows.capital contact"})})
           .then(function(r){return r.json();})
           .then(function(){btn.textContent="Sent ✓";form.reset();})
           .catch(function(){btn.disabled=false;btn.textContent="Send message →";err.textContent="Something went wrong — email bre@twinflows.capital directly.";err.classList.add("show");});
