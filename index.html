@@ -648,8 +648,8 @@ ws.onclose=function(){setTimeout(binance,4000);};ws.onerror=function(){ws.close(
 if(window.WebSocket)binance();})();</script><script>
 (function(){function fit(){var main=document.querySelector("main");if(!main)return;main.style.transform="";main.style.marginBottom="";
 var header=document.querySelector("header.top");var footer=document.querySelector("footer");
-var used=(header?header.offsetHeight:0)+(footer?footer.offsetHeight:0)+main.offsetHeight;
-var vh=window.innerHeight;if(used>vh){var s=Math.max(.68,vh/used);main.style.transformOrigin="top center";main.style.transform="scale("+s+")";main.style.marginBottom=(-(main.offsetHeight*(1-s)))+"px";}}
+var chrome=(header?header.offsetHeight:0)+(footer?footer.offsetHeight:0);
+var vh=window.innerHeight;if(chrome+main.offsetHeight>vh){var s=Math.max(.62,(vh-chrome)/main.offsetHeight);main.style.transformOrigin="top center";main.style.transform="scale("+s+")";main.style.marginBottom=(-(main.offsetHeight*(1-s)))+"px";}}
 window.addEventListener("resize",fit);document.addEventListener("click",function(){setTimeout(fit,60);});
 setTimeout(fit,120);setTimeout(fit,600);})();
 </script></body>
