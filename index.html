@@ -363,7 +363,7 @@
             <div class="t"><span>BTC / USD</span><b id="px-btc">—</b></div>
             <div class="t"><span>ETH / USD</span><b id="px-eth">—</b></div>
             <div class="t"><span>SOL / USD</span><b id="px-sol">—</b></div>
-            <div class="t"><span>SPY</span><b id="px-spy">—</b></div>
+            <div class="t"><span>GOLD / USD</span><b id="px-gold">—</b></div>
             <div class="live"><i></i>Live reference · free</div>
           </div>
           <p class="intro" style="font-size:.8rem;margin-top:.6rem">Illustrative snippet — not production code.</p>
@@ -549,14 +549,13 @@ log.appendChild(d);while(log.children.length>7)log.removeChild(log.firstChild);}
 for(var i=0;i<7;i++)line();setInterval(line,420);
 function tick(){rate.textContent=(18000+Math.floor(Math.random()*9000)).toLocaleString("en-US");}tick();setInterval(tick,1600);})();
 </script><script>
-(function(){var els={"BTC/USD":document.getElementById("px-btc"),"ETH/USD":document.getElementById("px-eth"),"SOL/USD":document.getElementById("px-sol")};
+(function(){var els={"BTC/USD":document.getElementById("px-btc"),"ETH/USD":document.getElementById("px-eth"),"SOL/USD":document.getElementById("px-sol"),"PAXG/USD":document.getElementById("px-gold")};
 function fmt(v){return "$"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
-function poll(){fetch("https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD,SOLUSD").then(function(r){return r.json();}).then(function(j){var r=j.result;els["BTC/USD"].textContent=fmt(r.XXBTZUSD.c[0]);els["ETH/USD"].textContent=fmt(r.XETHZUSD.c[0]);els["SOL/USD"].textContent=fmt(r.SOLUSD.c[0]);}).catch(function(){});}
+function poll(){fetch("https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD,SOLUSD,PAXGUSD").then(function(r){return r.json();}).then(function(j){var r=j.result;els["BTC/USD"].textContent=fmt(r.XXBTZUSD.c[0]);els["ETH/USD"].textContent=fmt(r.XETHZUSD.c[0]);els["SOL/USD"].textContent=fmt(r.SOLUSD.c[0]);els["PAXG/USD"].textContent=fmt(r.PAXGUSD.c[0]);}).catch(function(){});}
 poll();setInterval(poll,15000);
-function spy(){fetch("https://api.allorigins.win/raw?url="+encodeURIComponent("https://stooq.com/q/l/?s=spy.us&f=sd2t2ohlcv&h&e=csv")).then(function(r){return r.text();}).then(function(t){var c=t.trim().split("\n")[1].split(",")[6];var el=document.getElementById("px-spy");if(el&&c&&c!=="N/D")el.textContent=fmt(c);}).catch(function(){});}
-spy();setInterval(spy,60000);
+
 function connect(){var ws=new WebSocket("wss://ws.kraken.com/v2");
-ws.onopen=function(){ws.send(JSON.stringify({method:"subscribe",params:{channel:"ticker",symbol:["BTC/USD","ETH/USD","SOL/USD"]}}));};
+ws.onopen=function(){ws.send(JSON.stringify({method:"subscribe",params:{channel:"ticker",symbol:["BTC/USD","ETH/USD","SOL/USD","PAXG/USD"]}}));};
 ws.onmessage=function(ev){try{var m=JSON.parse(ev.data);if(m.channel==="ticker"&&m.data){m.data.forEach(function(d){var el=els[d.symbol];if(el&&d.last)el.textContent=fmt(d.last);});}}catch(e){}};
 ws.onclose=function(){setTimeout(connect,4000);};ws.onerror=function(){ws.close();};}
 if(window.WebSocket)connect();})();</script></body>
